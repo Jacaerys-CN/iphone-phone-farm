@@ -1,0 +1,26 @@
+# Sample declarative batch job for iOS-OOB-Fleet Pro Cluster Runner
+job_name: us_shop_photo_carousel_daily
+cluster:
+  target_group: US-Shop-Tier1        # Pool of 120–220 stock iPhones
+  parallel_workers: 10               # Concurrent active visual pipelines
+  scheduling_policy:
+    fair_watermark: true             # Balance progress evenly across all online devices
+    battery_first_threshold: 45      # Prioritize phones below 45% battery before sleep
+    verify_per_device_vpn: true      # Confirm active residential proxy badge before opening app
+
+assets:
+  unique_ledger_lock: true           # Guarantee 1 creative bundle is never reused on 2 accounts
+  media_mode: photo_carousel         # Native multi-photo carousel (2–7 slides)
+
+steps:
+  - action: pull_isolated_bundle
+  - action: attach_commercial_sound
+    source: product_matched_sound
+  - action: fill_caption_and_tags
+  - action: link_showcase_product
+    by: product_id
+  - action: set_ai_disclosure
+    enabled: true
+  - action: schedule_or_publish
+    window_hours: 48
+    confirm_result_ocr: true
